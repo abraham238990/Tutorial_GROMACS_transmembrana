@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Guia para Iniciantes: Simulação de Dinâmica Molecular de Proteína de Membrana com GROMACS
 
 Tutorial prático em Jupyter Notebook para executar, equilibrar e analisar a simulação de dinâmica molecular (DM) de uma proteína transmembrana utilizando o **GROMACS 2026** e o campo de força **CHARMM36m**. Este material foi traduzido e adaptado por **Abraham Enrique Guzmán Contreras** a partir do tutorial original de Farzaneh Jalalypour, Maryam Majdolhosseini e Alessandra Villa ([DOI: 10.5281/zenodo.10952993](https://doi.org/10.5281/zenodo.10952993)).
