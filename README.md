@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Guia para Iniciantes: Simulação de Dinâmica Molecular de Proteína de Membrana com GROMACS
 
 Tutorial prático em Jupyter Notebook para executar, equilibrar e analisar a simulação de dinâmica molecular (DM) de uma proteína transmembrana utilizando o **GROMACS 2026** e o campo de força **CHARMM36m**. Este material foi traduzido e adaptado por **Abraham Enrique Guzmán Contreras** a partir do tutorial original de Farzaneh Jalalypour, Maryam Majdolhosseini e Alessandra Villa ([DOI: 10.5281/zenodo.10952993](https://doi.org/10.5281/zenodo.10952993)).
@@ -117,3 +118,7 @@ Ao longo e ao final do protocolo, o notebook realiza diagnósticos quantitativos
 2. Jalalypour, F., Howard, R. J., & Lindahl, E. (2024). *An Allosteric Cholesterol Site in Glycine Receptors Characterized Through Molecular Simulations*. bioRxiv. [https://doi.org/10.1101/2024.03.05.583408](https://doi.org/10.1101/2024.03.05.583408)
 3. Yvonnesdotter, L., Rovšnik, U., Blau, C., Lycksell, M., Howard, R. J., & Lindahl, E. (2023). *Automated Simulation-Based Membrane-Protein Refinement into Cryo-EM Data*. Biophysical Journal. [https://doi.org/10.1016/j.bpj.2023.05.033](https://doi.org/10.1016/j.bpj.2023.05.033)
 4. Huang, J., Rauscher, S., Nawrocki, G., Ran, T., Feig, M., De Groot, B. L., Grubmüller, H., & MacKerell Jr., A. D. (2017). *CHARMM36m: An Improved Force Field for Folded and Intrinsically Disordered Proteins*. Nature Methods. [https://doi.org/10.1038/nmeth.4067](https://doi.org/10.1038/nmeth.4067)[cite: 1]
+=======
+# Tutorial_GROMACS_transmembrana
+Este repositório contém um tutorial introdutório sobre simulações de dinâmica molecular utilizando o GROMACS, com foco no estudo de proteínas em solução aquosa.
+>>>>>>> 9ee005084df8b5029a7d4267d9c4db83b5bb8233
