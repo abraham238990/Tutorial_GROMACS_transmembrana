@@ -1,6 +1,8 @@
 # Tutorial: Simulação de Dinâmica Molecular de uma Proteína de Membrana com GROMACS
 
-\<p align="center">   \<img src="images/Cabecalho.png" alt="Cabeçalho" width="100%"> \</p>
+<p align="center">
+  <img src="images/Cabecalho.png" alt="Cabeçalho" width="100%">
+</p>
 
 **Autor:** Abraham Enrique Guzmán Contreras
 
