@@ -68,43 +68,7 @@ Os principais arquivos são:
 
 ---
 
-## 2. Organização dos Diretórios
-
-O notebook utiliza uma estrutura de diretórios para separar os arquivos de entrada, parâmetros, resultados de referência e arquivos gerados durante a execução.
-
-```text
-.
-├── <nome_do_notebook>.ipynb
-└── data/
-    ├── input/
-    │   ├── 1mal.pdb
-    │   ├── charmm-gui-1MAL/
-    │   │   └── gromacs/
-    │   │       ├── step5_input.gro
-    │   │       ├── step5_input.pdb
-    │   │       ├── topol.top
-    │   │       ├── index.ndx
-    │   │       └── toppar/
-    │   └── mdp/
-    │       ├── step6.0_minimization.mdp
-    │       ├── step6.1_equilibration_NVT_step1.mdp
-    │       ├── step6.2_equilibration_NVT_step2.mdp
-    │       ├── step6.3_equilibration_NPT_step1.mdp
-    │       ├── step6.4_equilibration_NPT_step2.mdp
-    │       ├── step6.5_equilibration_NPT_step3.mdp
-    │       ├── step6.6_equilibration_NPT_step4.mdp
-    │       └── step7_production_revised.mdp
-    ├── reference/
-    │   └── # Resultados previamente calculados
-    └── run/
-        └── # Arquivos gerados durante a simulação
-```
-
-O diretório `run/` é criado automaticamente pelo notebook e utilizado para armazenar os arquivos intermediários e finais.
-
----
-
-## 3. Minimização de Energia (EM)
+## 2. Minimização de Energia (EM)
 
 A minimização de energia é a primeira etapa computacional da simulação. Seu objetivo é remover sobreposições atômicas e contatos desfavoráveis, reduzindo as forças excessivas presentes na estrutura inicial.
 
@@ -137,7 +101,7 @@ printf "Potential\n0\n" | gmx energy \
 
 ---
 
-## 4. Equilibração do Sistema (NVT e NPT)
+## 3. Equilibração do Sistema (NVT e NPT)
 
 A equilibração permite que a proteína, os lipídios, o solvente e os íons se ajustem gradualmente às condições termodinâmicas desejadas.
 
@@ -154,7 +118,7 @@ São utilizadas restrições específicas para:
 
 As duas primeiras etapas utilizam o ensemble NVT, mantendo o volume constante enquanto a temperatura é estabilizada em aproximadamente `303 K`.
 
-**Etapa 6.1 — NVT (Fase 1)**
+**Etapa 3.1 — NVT (Fase 1)**
 
 ```bash
 gmx grompp \
@@ -167,7 +131,7 @@ gmx grompp \
 gmx mdrun -v -deffnm step6.1_equilibration_NVT_step1
 ```
 
-**Etapa 6.2 — NVT (Fase 2)**
+**Etapa 3.2 — NVT (Fase 2)**
 
 ```bash
 gmx grompp \
@@ -189,7 +153,7 @@ As quatro etapas seguintes utilizam o ensemble NPT, permitindo o ajuste da press
 
 O protocolo utiliza o barostato `C-rescale`, com acoplamento semi-isotrópico, adequado para sistemas contendo membranas.
 
-**Etapa 6.3 — NPT (Fase 1)**
+**Etapa 3.3 — NPT (Fase 1)**
 
 ```bash
 gmx grompp \
@@ -203,7 +167,7 @@ gmx grompp \
 gmx mdrun -v -deffnm step6.3_equilibration_NPT_step1
 ```
 
-**Etapa 6.4 — NPT (Fase 2)**
+**Etapa 3.4 — NPT (Fase 2)**
 
 ```bash
 gmx grompp \
@@ -217,7 +181,7 @@ gmx grompp \
 gmx mdrun -v -deffnm step6.4_equilibration_NPT_step2
 ```
 
-**Etapa 6.5 — NPT (Fase 3)**
+**Etapa 3.5 — NPT (Fase 3)**
 
 ```bash
 gmx grompp \
@@ -231,7 +195,7 @@ gmx grompp \
 gmx mdrun -v -deffnm step6.5_equilibration_NPT_step3
 ```
 
-**Etapa 6.6 — NPT (Fase 4)**
+**Etapa 3.6 — NPT (Fase 4)**
 
 ```bash
 gmx grompp \
@@ -249,18 +213,18 @@ gmx mdrun -v -deffnm step6.6_equilibration_NPT_step4
 
 | Etapa | Ensemble | Principal objetivo                       |
 | ----- | -------- | ---------------------------------------- |
-| 6.1   | NVT      | Estabilização inicial da temperatura     |
-| 6.2   | NVT      | Relaxamento intermediário das restrições |
-| 6.3   | NPT      | Ajuste inicial da pressão e do volume    |
-| 6.4   | NPT      | Redução das restrições                   |
-| 6.5   | NPT      | Relaxamento estrutural da membrana       |
-| 6.6   | NPT      | Preparação para a produção               |
+| 3.1   | NVT      | Estabilização inicial da temperatura     |
+| 3.2   | NVT      | Relaxamento intermediário das restrições |
+| 3.3   | NPT      | Ajuste inicial da pressão e do volume    |
+| 3.4   | NPT      | Redução das restrições                   |
+| 3.5   | NPT      | Relaxamento estrutural da membrana       |
+| 3.6   | NPT      | Preparação para a produção               |
 
 > **Atenção:** Os comandos acima representam a sequência geral de execução. As opções de acoplamento, grupos de temperatura, pressão, restrições e condições de contorno devem permanecer consistentes com os arquivos `.mdp` fornecidos pelo CHARMM-GUI.
 
 ---
 
-## 5. Dinâmica Molecular de Produção (100 ns)
+## 4. Dinâmica Molecular de Produção (100 ns)
 
 Após a equilibração, inicia-se a etapa de produção, na qual o sistema evolui sem as restrições posicionais utilizadas nas etapas anteriores.
 
@@ -291,7 +255,7 @@ Esse arquivo contém um quadro a cada 500 quadros da trajetória original, reduz
 
 ---
 
-## 6. Pós-processamento e Análise da Trajetória
+## 5. Pós-processamento e Análise da Trajetória
 
 Após a produção, são realizadas análises para avaliar a estabilidade estrutural e as propriedades físicas do sistema.
 
@@ -371,7 +335,7 @@ A visualização permite inspecionar:
 
 ---
 
-## 7. Execução de Múltiplas Réplicas
+## 6. Execução de Múltiplas Réplicas
 
 Para aumentar a robustez estatística das análises, podem ser realizadas simulações independentes utilizando diferentes sementes aleatórias.
 
@@ -399,7 +363,7 @@ mpirun -np 4 gmx_mpi mdrun \
 
 ---
 
-## 8. Execução do Notebook
+## 7. Execução do Notebook
 
 O tutorial foi organizado para permitir tanto a execução completa das simulações quanto a utilização de resultados previamente calculados.
 
@@ -429,7 +393,7 @@ Também é necessário possuir uma instalação funcional do GROMACS 2026 e conf
 
 ---
 
-## 9. Referências
+## 8. Referências
 
 1. JALALYPOUR, F.; MAJDOLHOSSEINI, M.; VILLA, A. *Beginner's Guide: How to Run a Molecular Dynamics Simulation of a Membrane Protein Using GROMACS*. Zenodo, 2024. Disponível em: [https://doi.org/10.5281/zenodo.10952993](https://doi.org/10.5281/zenodo.10952993).
 
